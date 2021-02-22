@@ -7,8 +7,8 @@ A full list of supported severity values:
  - ```auxillary```: Just prints your message. The only thing that the library adds is proper indentation.
  - ```info```: Prints your message, prefixed by 'LOG', which is coloured white on supported terminals.
  - ```warning```: Prints your message, prefixed by 'WARNING' (which is yellow, if your terminal supports it). Also adds the function in the source where the warning occurred on a new line.
- - ```nonfatal```: Prints your message, prefixed by 'FAILURE' (red, if running on a supported terminal). Also prints the full stacktrace up to that point.
- - ```fatal```: The same as ```nonfatal```, except that it prefixes with 'ERROR' instead of 'FAILURE', and that it also throws a ```CppDebugger::Exception``` with the same error message as you gave it.
+ - ```nonfatal```: Prints your message, prefixed by 'ERROR' (red, if running on a supported terminal). Also prints the full stacktrace up to that point.
+ - ```fatal```: The same as ```nonfatal```, except that it also throws a ```CppDebugger::Exception``` with the same error message as you gave it.
 
 Any of these identifiers is defined as a member of the ```Severity```-enum in the ```CppDebugger``` namespace, and should thus be used as: ```CppDebugger::Severity::auxillary``` (for example). If you don't like this, you can also include the values to the top namespace by putting the following line at the top of your file:
 ```c++
