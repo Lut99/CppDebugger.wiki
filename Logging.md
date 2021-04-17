@@ -8,7 +8,7 @@ A full list of supported severity values:
  - ```info```: Prints your message, prefixed by 'LOG', which is coloured white on supported terminals.
  - ```warning```: Prints your message, prefixed by 'WARNING' (which is yellow, if your terminal supports it). Also adds the function in the source where the warning occurred on a new line.
  - ```nonfatal```: Prints your message, prefixed by 'ERROR' (red, if running on a supported terminal). Also prints the full stacktrace up to that point.
- - ```fatal```: The same as ```nonfatal```, except that it also throws a ```CppDebugger::Exception``` with the same error message as you gave it.
+ - ```fatal```: The same as ```nonfatal```, except that it also throws a ```CppDebugger::Fatal```-exception with the same error message as you gave it.
 
 Any of these identifiers is defined as a member of the ```Severity```-enum in the ```CppDebugger``` namespace, and should thus be used as: ```CppDebugger::Severity::auxillary``` (for example). If you don't like this, you can also include the values to the top namespace by putting the following line at the top of your file:
 ```c++
@@ -43,4 +43,4 @@ DLOG(Severity::nonfatal, "Look ma, only a few namespaces!");
 ```
 
 ## When the debugger is disabled
-If you compile your own code with ```-DNDEBUG```, all normal debugger macros will be cleared out to the point where they'll do nothing, thus eliminating the overhead of the debugger. This also _mostly_ holds for ```DLOG```, with an exception for when the severity value is ```fatal```. In that case, the compiler will still throw a ```CppDebugger::Exception``` to make sure execution never resumes after a fatal message is logged.
+If you compile your own code with ```-DNDEBUG```, all normal debugger macros will be cleared out to the point where they'll do nothing, thus eliminating the overhead of the debugger. This also _mostly_ holds for ```DLOG```, with an exception for when the severity value is ```nonfatal``` or ```fatal```. In that case, the compiler will still print your message using a quick write to ```std::cerr```, and for ```fatal```, it then still throws the ```CppDebugger::Fatal``` exception.
